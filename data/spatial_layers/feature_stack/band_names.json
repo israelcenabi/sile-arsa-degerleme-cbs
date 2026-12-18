@@ -1,0 +1,19 @@
+[
+  "ndvi_mean",
+  "ndbi_mean",
+  "mndwi_mean",
+  "viirs_ntl",
+  "elevation",
+  "slope",
+  "built_sh",
+  "forest_sh",
+  "built_chg",
+  "dist_cent",
+  "dist_road",
+  "dist_tran",
+  "dist_schl",
+  "dist_hosp",
+  "dist_park",
+  "dist_coas",
+  "dist_rivr"
+]

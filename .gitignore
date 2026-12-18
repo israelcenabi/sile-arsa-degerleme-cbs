@@ -1,0 +1,12 @@
+# Özel / ham ilan verileri (URL ve İlan No içerir - GitHub/Zenodo'da YAYIMLANMAZ!)
+data/private/
+
+# Python / Jupyter önbellekleri
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Büyük raster yığını (GitHub 100 MB tek dosya sınırı)
+data/spatial_layers/feature_stack/sile_feature_stack_30m.tif
