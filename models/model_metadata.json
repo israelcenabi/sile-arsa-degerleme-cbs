@@ -1,0 +1,207 @@
+{
+  "model_version": "v1.0",
+  "trained_at": "2026-12-17 17:04",
+  "best_model": "LightGBM (Ayarlı)",
+  "cv_strategy": "Grid Spatial Block CV (2500m x 2500m, 65 blocks -> 5 balanced folds)",
+  "n_samples": 326,
+  "n_features": 22,
+  "metrics": {
+    "r2": 0.6641,
+    "rmse_tl_m2": 6809.5,
+    "mae_tl_m2": 4398.12,
+    "fold_mean_r2": 0.5955,
+    "standard_5fold_r2_ref": 0.711
+  },
+  "target_col": "unit_tl_m2",
+  "feature_cols": [
+    "imar_durumu",
+    "tapu_durumu",
+    "kaks_emsal",
+    "gabari",
+    "m2",
+    "ndvi_mean",
+    "ndbi_mean",
+    "mndwi_mean",
+    "viirs_ntl",
+    "elevation",
+    "slope",
+    "built_sh",
+    "forest_sh",
+    "built_chg",
+    "dist_cent",
+    "dist_road",
+    "dist_tran",
+    "dist_schl",
+    "dist_hosp",
+    "dist_park",
+    "dist_coas",
+    "dist_rivr"
+  ],
+  "cat_cols": [
+    "imar_durumu",
+    "tapu_durumu"
+  ],
+  "num_cols": [
+    "kaks_emsal",
+    "gabari",
+    "m2",
+    "ndvi_mean",
+    "ndbi_mean",
+    "mndwi_mean",
+    "viirs_ntl",
+    "elevation",
+    "slope",
+    "built_sh",
+    "forest_sh",
+    "built_chg",
+    "dist_cent",
+    "dist_road",
+    "dist_tran",
+    "dist_schl",
+    "dist_hosp",
+    "dist_park",
+    "dist_coas",
+    "dist_rivr"
+  ],
+  "raster_cols": [
+    "ndvi_mean",
+    "ndbi_mean",
+    "mndwi_mean",
+    "viirs_ntl",
+    "elevation",
+    "slope",
+    "built_sh",
+    "forest_sh",
+    "built_chg",
+    "dist_cent",
+    "dist_road",
+    "dist_tran",
+    "dist_schl",
+    "dist_hosp",
+    "dist_park",
+    "dist_coas",
+    "dist_rivr"
+  ],
+  "imar_medians": {
+    "kaks_emsal": {
+      "by_imar": {
+        "arazi": 0.35,
+        "bahçe": 0.05,
+        "konut": 0.35,
+        "sanayi": 0.625,
+        "tarla": 0.05,
+        "ticari": 0.35,
+        "ticari+konut": 0.35,
+        "turizm": 0.1,
+        "turizm+konut": 0.25,
+        "turizm+ticari": 0.2,
+        "villa": 0.35
+      },
+      "global_median": 0.35
+    },
+    "gabari": {
+      "by_imar": {
+        "arazi": 6.5,
+        "bahçe": 5.0,
+        "konut": 6.5,
+        "sanayi": 10.5,
+        "tarla": 3.5,
+        "ticari": 3.5,
+        "ticari+konut": 6.5,
+        "turizm": 6.5,
+        "turizm+konut": 6.5,
+        "turizm+ticari": 6.5,
+        "villa": 6.5
+      },
+      "global_median": 6.5
+    }
+  },
+  "reference_profile_for_mapping": {
+    "imar_durumu": "konut",
+    "kaks_emsal": 0.35,
+    "gabari": 6.5,
+    "m2": 500.0,
+    "tapu_durumu": "mustakil tapulu"
+  },
+  "all_models_comparison": [
+    {
+      "Model": "LightGBM",
+      "Ayar": "Ayarlı",
+      "Mekansal_CV_R2": 0.6641,
+      "Mekansal_CV_RMSE_TL_m2": 6809.5,
+      "Mekansal_CV_MAE_TL_m2": 4398.12,
+      "Blok_R2_Ort": 0.5955,
+      "Blok_RMSE_Ort": 6670.83,
+      "Standart_5Fold_R2_Ref": 0.711,
+      "En_Iyi_Parametreler": "{\"subsample\": 1.0, \"reg_lambda\": 3.0, \"reg_alpha\": 0.1, \"num_leaves\": 31, \"n_estimators\": 400, \"min_child_samples\": 5, \"max_depth\": 8, \"learning_rate\": 0.02, \"colsample_bytree\": 0.8}"
+    },
+    {
+      "Model": "XGBoost",
+      "Ayar": "Ayarlı",
+      "Mekansal_CV_R2": 0.663,
+      "Mekansal_CV_RMSE_TL_m2": 6820.6,
+      "Mekansal_CV_MAE_TL_m2": 4363.25,
+      "Blok_R2_Ort": 0.6078,
+      "Blok_RMSE_Ort": 6621.94,
+      "Standart_5Fold_R2_Ref": 0.7035,
+      "En_Iyi_Parametreler": "{\"subsample\": 1.0, \"reg_lambda\": 1.0, \"reg_alpha\": 1.0, \"n_estimators\": 250, \"min_child_weight\": 5, \"max_depth\": 6, \"learning_rate\": 0.03, \"colsample_bytree\": 0.75}"
+    },
+    {
+      "Model": "Random Forest",
+      "Ayar": "Ayarlı",
+      "Mekansal_CV_R2": 0.6453,
+      "Mekansal_CV_RMSE_TL_m2": 6997.42,
+      "Mekansal_CV_MAE_TL_m2": 4343.49,
+      "Blok_R2_Ort": 0.6043,
+      "Blok_RMSE_Ort": 6747.62,
+      "Standart_5Fold_R2_Ref": 0.726,
+      "En_Iyi_Parametreler": "{\"n_estimators\": 300, \"min_samples_split\": 2, \"min_samples_leaf\": 2, \"max_features\": 0.5, \"max_depth\": null}"
+    },
+    {
+      "Model": "Random Forest",
+      "Ayar": "Varsayılan",
+      "Mekansal_CV_R2": 0.6426,
+      "Mekansal_CV_RMSE_TL_m2": 7024.0,
+      "Mekansal_CV_MAE_TL_m2": 4409.99,
+      "Blok_R2_Ort": 0.5954,
+      "Blok_RMSE_Ort": 6801.22,
+      "Standart_5Fold_R2_Ref": 0.7119,
+      "En_Iyi_Parametreler": "Varsayılan"
+    },
+    {
+      "Model": "LightGBM",
+      "Ayar": "Varsayılan",
+      "Mekansal_CV_R2": 0.6364,
+      "Mekansal_CV_RMSE_TL_m2": 7085.16,
+      "Mekansal_CV_MAE_TL_m2": 4761.4,
+      "Blok_R2_Ort": 0.5756,
+      "Blok_RMSE_Ort": 6920.18,
+      "Standart_5Fold_R2_Ref": 0.682,
+      "En_Iyi_Parametreler": "Varsayılan"
+    },
+    {
+      "Model": "XGBoost",
+      "Ayar": "Varsayılan",
+      "Mekansal_CV_R2": 0.6109,
+      "Mekansal_CV_RMSE_TL_m2": 7329.49,
+      "Mekansal_CV_MAE_TL_m2": 4801.42,
+      "Blok_R2_Ort": 0.5437,
+      "Blok_RMSE_Ort": 7155.83,
+      "Standart_5Fold_R2_Ref": 0.7179,
+      "En_Iyi_Parametreler": "Varsayılan"
+    }
+  ],
+  "mapping_summary": {
+    "cell_size_m": 30,
+    "crs": "EPSG:32635",
+    "boundary_source": "OSM Nominatim (Şile ilçe sınırı, 783.6 km²)",
+    "valid_pixels": 867767,
+    "area_km2": 780.99,
+    "median_tl_m2": 10904.33,
+    "mean_tl_m2": 11474.93,
+    "min_tl_m2": 3698.05,
+    "max_tl_m2": 54282.8,
+    "p10_tl_m2": 8630.33,
+    "p90_tl_m2": 14110.2
+  }
+}

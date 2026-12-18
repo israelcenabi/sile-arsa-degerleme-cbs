@@ -1,0 +1,7 @@
+Model,Ayar,Mekansal_CV_R2,Mekansal_CV_RMSE_TL_m2,Mekansal_CV_MAE_TL_m2,Blok_R2_Ort,Blok_RMSE_Ort,Standart_5Fold_R2_Ref,En_Iyi_Parametreler
+LightGBM,Ayarlı,0.6641,6809.5,4398.12,0.5955,6670.83,0.711,"{""subsample"": 1.0, ""reg_lambda"": 3.0, ""reg_alpha"": 0.1, ""num_leaves"": 31, ""n_estimators"": 400, ""min_child_samples"": 5, ""max_depth"": 8, ""learning_rate"": 0.02, ""colsample_bytree"": 0.8}"
+XGBoost,Ayarlı,0.663,6820.6,4363.25,0.6078,6621.94,0.7035,"{""subsample"": 1.0, ""reg_lambda"": 1.0, ""reg_alpha"": 1.0, ""n_estimators"": 250, ""min_child_weight"": 5, ""max_depth"": 6, ""learning_rate"": 0.03, ""colsample_bytree"": 0.75}"
+Random Forest,Ayarlı,0.6453,6997.42,4343.49,0.6043,6747.62,0.726,"{""n_estimators"": 300, ""min_samples_split"": 2, ""min_samples_leaf"": 2, ""max_features"": 0.5, ""max_depth"": null}"
+Random Forest,Varsayılan,0.6426,7024.0,4409.99,0.5954,6801.22,0.7119,Varsayılan
+LightGBM,Varsayılan,0.6364,7085.16,4761.4,0.5756,6920.18,0.682,Varsayılan
+XGBoost,Varsayılan,0.6109,7329.49,4801.42,0.5437,7155.83,0.7179,Varsayılan
