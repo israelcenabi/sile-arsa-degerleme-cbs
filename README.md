@@ -1,7 +1,7 @@
 # Karar Destek için CBS ve Makine Öğrenmesi Tabanlı Arsa Değerleme Sistemi — İstanbul / Şile
 
 [![Zenodo DOI](https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.XXXXXXX-blue)](https://zenodo.org/)
-[![Streamlit App](https://img.shields.io/badge/Web%20CBS%20Uygulaması-Canlı%20Sistem-FF4B4B?logo=streamlit)](https://BURAYA-BARINDIRILAN-URL-GELECEK.streamlit.app)
+[![Streamlit App](https://img.shields.io/badge/Web%20CBS%20Uygulaması-Canlı%20Sistem-FF4B4B?logo=streamlit)](https://sile-arsa-degerleme-cbs-6an3thhvbhmd5cxcsync8e.streamlit.app/)
 
 - **Ders:** CME434 / BSM419 Coğrafi Bilgi Sistemleri, Bilgisayar Mühendisliği Bölümü, Karabük Üniversitesi
 - **Danışman: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab**
