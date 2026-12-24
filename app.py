@@ -175,28 +175,46 @@ if "active_model" not in st.session_state:
     st.session_state.last_zoning_scenario = None
 
 
-def build_base_folium_map(basemap_mode: str, center=(41.13, 29.63), zoom=11) -> folium.Map:
+def add_sile_frame(m: folium.Map, basemap_mode: str) -> None:
+    """Şile ilçe sınırını en üst katmanda belirgin çerçeve olarak çizer (mouse tıklamasını engellemez)."""
+    is_offline = basemap_mode.startswith("Çevrimdışı")
+    folium.GeoJson(
+        boundary_geojson,
+        name="Şile İlçe Çerçevesi",
+        interactive=False,
+        style_function=lambda _: {
+            "fillColor": "#e8eef2" if is_offline else "none",
+            "color": "#0f2942",
+            "weight": 3.2,
+            "opacity": 1.0,
+            "fillOpacity": 0.35 if is_offline else 0.0,
+        },
+    ).add_to(m)
+
+
+def build_base_folium_map(basemap_mode: str, center=(41.12, 29.62), zoom=10, add_frame: bool = True) -> folium.Map:
     """
-    Çevrimiçi altlık isteğe bağlıdır; 'Çevrimdışı' seçildiğinde hiçbir harici tile
-    çağrısı yapılmadan tamamen yerel Şile sınır poligonu ve rasterlarla çalışır.
+    Çevrimiçi altlık isteğe bağlıdır; 'OpenStreetMap' ile Karadeniz ve çevre ilçeler
+    (Beykoz, Çekmeköy, Pendik, Kandıra) net görünür. 'Çevrimdışı' seçildiğinde hiçbir
+    harici tile çağrısı yapılmadan tamamen yerel Şile sınır poligonu ve rasterlarla çalışır.
     """
-    if basemap_mode == "Çevrimiçi: CartoDB Positron":
-        m = folium.Map(location=center, zoom_start=zoom, tiles="CartoDB positron", control_scale=True)
-    elif basemap_mode == "Çevrimiçi: OpenStreetMap":
+    if basemap_mode == "Çevrimiçi: OpenStreetMap":
         m = folium.Map(location=center, zoom_start=zoom, tiles="OpenStreetMap", control_scale=True)
+    elif basemap_mode == "Çevrimiçi: CartoDB Positron":
+        m = folium.Map(location=center, zoom_start=zoom, tiles="CartoDB positron", control_scale=True)
+    elif basemap_mode == "Çevrimiçi: Uydu (Esri World Imagery)":
+        m = folium.Map(
+            location=center,
+            zoom_start=zoom,
+            tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+            attr="Esri World Imagery",
+            control_scale=True,
+        )
     else:
         m = folium.Map(location=center, zoom_start=zoom, tiles=None, control_scale=True)
 
-    folium.GeoJson(
-        boundary_geojson,
-        name="Şile İlçe Sınırı (Yerel)",
-        style_function=lambda _: {
-            "fillColor": "#e8eef2" if basemap_mode.startswith("Çevrimdışı") else "transparent",
-            "color": "#112a46",
-            "weight": 2.0,
-            "fillOpacity": 0.45 if basemap_mode.startswith("Çevrimdışı") else 0.0,
-        },
-    ).add_to(m)
+    if add_frame:
+        add_sile_frame(m, basemap_mode)
     return m
 
 
@@ -216,11 +234,12 @@ with st.sidebar:
     basemap_mode = st.selectbox(
         "Altlık Harita Modu",
         [
-            "Çevrimiçi: CartoDB Positron",
             "Çevrimiçi: OpenStreetMap",
+            "Çevrimiçi: Uydu (Esri World Imagery)",
+            "Çevrimiçi: CartoDB Positron",
             "Çevrimdışı (Altlık Yok — Yerel Katmanlar)",
         ],
-        help="Çevrimiçi altlık isteğe bağlıdır; sistem altlık harita olmadan da tüm yerel raster ve vektör katmanlarıyla tam çalışır.",
+        help="OpenStreetMap modunda Karadeniz ve komşu ilçeler net görünür. Çevrimiçi altlık isteğe bağlıdır; sistem Çevrimdışı modda da tam çalışır.",
     )
     fair_threshold = st.slider(
         "Makul Fiyat Eşiği (±%)",
@@ -358,15 +377,18 @@ with tab1:
         )
 
     with col_map:
-        m1 = build_base_folium_map(basemap_mode, center=st.session_state.clicked_latlon, zoom=12)
-        # Hafif fiyat endeksi arka plan katmanı (yerel raster)
-        overlay_uri = array_to_png_data_uri(st.session_state.active_pred_map, cmap_name="YlOrRd", alpha=0.58)
+        m1 = build_base_folium_map(basemap_mode, center=(41.12, 29.62), zoom=10, add_frame=False)
+        # Hafif şeffaf değer haritası (Şile dışı ve deniz tamamen şeffaf, altındaki harita görünür)
+        overlay_uri = array_to_png_data_uri(st.session_state.active_pred_map, cmap_name="YlOrRd", alpha=0.48)
         folium.raster_layers.ImageOverlay(
             image=overlay_uri,
             bounds=grid["wgs_bounds"],
             name="Tahmini Arazi Değeri (TL/m²)",
-            opacity=0.65,
+            opacity=0.55,
+            interactive=False,
         ).add_to(m1)
+        # Şile ilçe çerçevesini rasterın üstüne çiz (tıklamayı engellemez)
+        add_sile_frame(m1, basemap_mode)
 
         # Mevcut ilan noktaları (tıklanabilir popup)
         fg_pts = folium.FeatureGroup(name="İlan Noktaları (326)", show=True)
@@ -543,8 +565,8 @@ with tab2:
         with col_m2:
             m2_map = build_base_folium_map(
                 basemap_mode,
-                center=[filtered["latitude"].mean(), filtered["longitude"].mean()],
-                zoom=11,
+                center=(41.12, 29.62),
+                zoom=10,
             )
             for idx, r in filtered.iterrows():
                 is_top = idx < 10 and r["fiyat_durumu"] == "Ucuz"
@@ -647,14 +669,16 @@ with tab3:
         cbar_lbl = "Tahmini Arazi Değeri (TL/m²)"
 
     if render_mode.startswith("Etkileşimli"):
-        m3 = build_base_folium_map(basemap_mode, center=(41.12, 29.63), zoom=11)
-        uri3 = array_to_png_data_uri(arr_show, cmap_name=cmap_use, vcenter=vcenter_use, alpha=0.82)
+        m3 = build_base_folium_map(basemap_mode, center=(41.12, 29.62), zoom=10, add_frame=False)
+        uri3 = array_to_png_data_uri(arr_show, cmap_name=cmap_use, vcenter=vcenter_use, alpha=0.72)
         folium.raster_layers.ImageOverlay(
             image=uri3,
             bounds=grid["wgs_bounds"],
             name=layer_choice,
-            opacity=0.85,
+            opacity=0.75,
+            interactive=False,
         ).add_to(m3)
+        add_sile_frame(m3, basemap_mode)
         folium.LayerControl().add_to(m3)
         st_folium(m3, height=480, width=None, key="tab3_map")
     else:
@@ -763,18 +787,20 @@ with tab4:
                     st.session_state.last_fac_scenario = res_fac
 
         with sc1:
-            m4 = build_base_folium_map(basemap_mode, center=st.session_state.scenario_latlon, zoom=11)
+            m4 = build_base_folium_map(basemap_mode, center=(41.12, 29.62), zoom=10, add_frame=False)
             if st.session_state.last_fac_scenario is not None:
                 delta_arr = st.session_state.last_fac_scenario["delta_map"]
                 max_abs = float(np.nanpercentile(np.abs(delta_arr[np.isfinite(delta_arr)]), 99)) if np.any(np.isfinite(delta_arr)) else 100.0
                 max_abs = max(max_abs, 100.0)
-                uri_d = array_to_png_data_uri(delta_arr, cmap_name="RdYlGn", vmin=-max_abs, vmax=max_abs, vcenter=0.0, alpha=0.80)
+                uri_d = array_to_png_data_uri(delta_arr, cmap_name="RdYlGn", vmin=-max_abs, vmax=max_abs, vcenter=0.0, alpha=0.75)
                 folium.raster_layers.ImageOverlay(
                     image=uri_d,
                     bounds=grid["wgs_bounds"],
                     name="Değer Değişimi (Δ TL/m²)",
-                    opacity=0.82,
+                    opacity=0.78,
+                    interactive=False,
                 ).add_to(m4)
+            add_sile_frame(m4, basemap_mode)
 
             folium.Marker(
                 location=st.session_state.scenario_latlon,
